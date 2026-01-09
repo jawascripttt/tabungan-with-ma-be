@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabungan With Ma Be
+    </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            padding: 12px;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 16px;
+            border: 1px solid #3a3a3a;
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                border-radius: 24px;
+                padding: 32px;
+                margin-bottom: 24px;
+            }
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+
+        @media (min-width: 768px) {
+            .login-container {
+                margin: 100px auto;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .heart-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            color: #e0e0e0;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+        .subtitle {
+            color: #9e9e9e;
+            font-size: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #b0b0b0;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #3a3a3a;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #666;
+            background: #222;
+        }
+
+        input::placeholder {
+            color: #666;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            color: #e0e0e0;
+            border: 1px solid #555;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #555 0%, #333 100%);
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #9e9e9e;
+            margin-top: 12px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .btn-secondary:hover {
+            background: #2a2a2a;
+        }
+
+        .progress-section {
+            margin-bottom: 24px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .target-input {
+            width: auto;
+            padding: 4px 8px;
+            font-weight: bold;
+            color: #9e9e9e;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-size: 14px;
+            text-align: right;
+            background: transparent;
+        }
+
+        .target-input:hover {
+            border-bottom-color: #666;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 32px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #3a3a3a;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a4a4a 0%, #2a2a2a 100%);
+            border-radius: 16px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+        }
+
+        .progress-text {
+            color: #e0e0e0;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #3a3a3a;
+        }
+
+        .stat-card.total {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+        }
+
+        .stat-card.user {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+        }
+
+        .stat-card.partner {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #9e9e9e;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: bold;
+            color: #e0e0e0;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: linear-gradient(90deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+            border: 1px solid #3a3a3a;
+        }
+
+        .transaction-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border-color: #4a4a4a;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-desc {
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 4px;
+        }
+
+        .transaction-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #7a7a7a;
+        }
+
+        .transaction-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+            color: #9e9e9e;
+            font-size: 16px;
+        }
+
+        .delete-btn {
+            background: #3a3a3a;
+            color: #9e9e9e;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #4a4a4a;
+            color: #e0e0e0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7a7a7a;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #9e9e9e;
+            border: 1px solid #3a3a3a;
+        }
+
+        .info-footer {
+            text-align: center;
+            padding: 16px;
+            background: #2a2a2a;
+            border-radius: 16px;
+            margin-top: 24px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .info-footer p {
+            color: #9e9e9e;
+            font-size: 14px;
+        }
+
+        .info-footer .small {
+            font-size: 12px;
+            color: #7a7a7a;
+            margin-top: 4px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            color: #e0e0e0;
+            font-size: 24px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-group .btn {
+            width: auto;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="card">
+            <div class="header">
+                <h1>Nabung Bareng</h1>
+                <p class="subtitle">Masih Banyak Wishlist Kita Eak</p>
+            </div>
+            
+            <div class="input-group">
+                <label>Nama</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan nama...">
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Password...">
+            </div>
+            
+            <button class="btn btn-primary" onclick="handleLogin()">Masuk</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="container hidden">
+        <!-- Header Card -->
+        <div class="card">
+            <div class="flex-between">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <h1 style="margin: 0;">Nabung Bareng</h1>
+                </div>
+                <div class="user-badge">
+                    <span>👤</span>
+                    <span id="currentUserName"></span>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span style="font-weight: 600; color: #b0b0b0; font-size: 14px;">Target Nabung</span>
+                    <input type="number" id="targetAmount" class="target-input" value="5000000" onchange="updateTarget()">
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card total">
+                    <div class="stat-label">💰 Total</div>
+                    <div class="stat-value" id="totalSavings">Rp 0</div>
+                </div>
+                <div class="stat-card user">
+                    <div class="stat-label">jawa</div>
+                    <div class="stat-value" id="userSavings">Rp 0</div>
+                </div>
+                <div class="stat-card partner">
+                    <div class="stat-label">bb</div>
+                    <div class="stat-value" id="partnerSavings">Rp 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Button -->
+        <button class="btn btn-primary" id="showAddBtn" onclick="showAddForm()">
+            ➕ Tambah Nabungan
+        </button>
+
+        <!-- Add Form -->
+        <div class="card hidden" id="addForm">
+            <h2 style="margin-bottom: 24px;">Tambah Nabungan</h2>
+            
+            <div class="input-group">
+                <label>Jumlah (Rp)</label>
+                <input type="number" id="addAmount" placeholder="50000">
+            </div>
+            
+            <div class="input-group">
+                <label>Keterangan</label>
+                <input type="text" id="addDescription" placeholder="Nabung bulan ini">
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="handleAddTransaction()">Simpan</button>
+                <button class="btn btn-secondary" onclick="hideAddForm()">Batal</button>
+            </div>
+        </div>
+
+        <!-- Transaction List -->
+        <div class="card">
+            <h2 style="margin-bottom: 24px;">Riwayat Nabungan</h2>
+            <div id="transactionList">
+                <div class="empty-state">Belum ada tabungan nih </div>
+            </div>
+        </div>
+
+        <!-- Info Footer -->
+        <div class="info-footer">
+            <p>Data Tersimpan</p>
+            <p class="small">@2026 | jawascript</p>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = '';
+        let transactions = [];
+        let target = 5000000;
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('nabungBarengData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                transactions = data.transactions || [];
+                target = data.target || 5000000;
+                document.getElementById('targetAmount').value = target;
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('nabungBarengData', JSON.stringify({
+                transactions,
+                target
+            }));
+        }
+
+        // Login
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (username && password) {
+                currentUser = username;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('currentUserName').textContent = currentUser;
+                loadData();
+                updateUI();
+            }
+        }
+
+        // Show/Hide Add Form
+        function showAddForm() {
+            document.getElementById('showAddBtn').classList.add('hidden');
+            document.getElementById('addForm').classList.remove('hidden');
+        }
+
+        function hideAddForm() {
+            document.getElementById('showAddBtn').classList.remove('hidden');
+            document.getElementById('addForm').classList.add('hidden');
+            document.getElementById('addAmount').value = '';
+            document.getElementById('addDescription').value = '';
+        }
+
+        // Add Transaction
+        function handleAddTransaction() {
+            const amount = parseFloat(document.getElementById('addAmount').value);
+            const description = document.getElementById('addDescription').value.trim();
+            
+            if (amount && description) {
+                transactions.push({
+                    id: Date.now(),
+                    amount,
+                    description,
+                    user: currentUser,
+                    date: new Date().toISOString()
+                });
+                
+                saveData();
+                updateUI();
+                hideAddForm();
+            }
+        }
+
+        // Delete Transaction
+        function deleteTransaction(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        // Update Target
+        function updateTarget() {
+            target = parseFloat(document.getElementById('targetAmount').value) || 0;
+            saveData();
+            updateUI();
+        }
+
+        // Format Currency
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(num);
+        }
+
+        // Format Date
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        // Update UI
+        function updateUI() {
+            // Calculate totals
+            const totalSavings = transactions.reduce((sum, t) => sum + t.amount, 0);
+            const userSavings = transactions.filter(t => t.user === currentUser).reduce((sum, t) => sum + t.amount, 0);
+            const partnerSavings = totalSavings - userSavings;
+            const progress = target > 0 ? (totalSavings / target) * 100 : 0;
+
+            // Update stats
+            document.getElementById('totalSavings').textContent = formatCurrency(totalSavings);
+            document.getElementById('userSavings').textContent = formatCurrency(userSavings);
+            document.getElementById('partnerSavings').textContent = formatCurrency(partnerSavings);
+
+            // Update progress bar
+            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
+            document.getElementById('progressText').textContent = progress.toFixed(1) + '%';
+
+            // Update transaction list
+            const listEl = document.getElementById('transactionList');
+            if (transactions.length === 0) {
+                listEl.innerHTML = '<div class="empty-state">Belum ada nabungan nih 😊</div>';
+            } else {
+                listEl.innerHTML = [...transactions].reverse().map(t => `
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div class="transaction-desc">${t.description}</div>
+                            <div class="transaction-meta">
+                                <span>👤 ${t.user}</span>
+                                <span>📅 ${formatDate(t.date)}</span>
+                            </div>
+                        </div>
+                        <div class="transaction-right">
+                            <div class="transaction-amount">${formatCurrency(t.amount)}</div>
+                            <button class="delete-btn" onclick="deleteTransaction(${t.id})">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+        });
+    </script>
+</body>
+</html>
